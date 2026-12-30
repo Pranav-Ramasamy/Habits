@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Progress — Personal Habit Tracker</title>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#242424;--muted:#88877f;--line:#e9e7e0;--pink:#f5dce4;--blue:#dce9f5;--yellow:#f7edc9;--green:#dcecdf;--lav:#e8e1f4;--accent:#6e8c79;--shadow:0 8px 28px #2424240a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:#252525;color:white;font-weight:600}button.secondary{background:#f0efe9;color:#333}button.small{padding:7px 10px;font-size:12px}.wrap{max-width:1120px;margin:auto;padding:26px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{font-size:23px;font-weight:800;letter-spacing:-.8px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:13px}.topright{display:flex;align-items:center;gap:10px}.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--pink);font-weight:800}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 22px}.tab{background:transparent;color:#777;border:1px solid var(--line);padding:9px 14px}.tab.active{background:#252525;color:white;border-color:#252525}.grid{display:grid;grid-template-columns:1.35fr .85fr;gap:16px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}.metric .label{font-size:12px;color:var(--muted)}.metric .num{font-size:27px;font-weight:800;letter-spacing:-1px;margin-top:5px}.metric .hint{font-size:11px;color:var(--muted)}h2{font-size:18px;margin:0 0 4px;letter-spacing:-.3px}h3{font-size:14px;margin:0 0 12px}.panelhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.habit{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.habit:last-child{border-bottom:0}.dot{width:11px;height:11px;border-radius:4px;flex:none}.hname{font-weight:650}.hmeta{font-size:11px;color:var(--muted)}.spacer{flex:1}.check{width:28px;height:28px;border-radius:9px;background:#f1f0eb;color:#777;padding:0;font-size:17px}.check.done{background:var(--accent);color:white}.progress{height:8px;background:#efeee9;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:var(--accent);border-radius:99px}.ring{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--accent) var(--pct),#eeede7 0);position:relative}.ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:white}.ring strong{position:relative;font-size:23px}.ringbox{display:flex;align-items:center;gap:18px}.ringbox p{font-size:12px;color:var(--muted);margin:4px 0}.week{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}.day{text-align:center}.day b{display:block;font-size:11px;color:var(--muted);font-weight:500;margin-bottom:7px}.bubble{width:100%;aspect-ratio:1;border-radius:11px;background:#f0efe9;display:grid;place-items:center;font-size:12px}.bubble.good{background:var(--green);color:#426c4c;font-weight:700}.bubble.today{outline:2px solid #333;outline-offset:2px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.calday{min-height:58px;border:1px solid var(--line);border-radius:10px;padding:7px;font-size:12px;background:white}.calday.muted{opacity:.35}.calday .mini{height:5px;border-radius:8px;background:#eee;margin-top:8px;overflow:hidden}.calday .mini i{display:block;height:100%;background:var(--accent)}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:white;color:#222;outline:none}input:focus,select:focus{border-color:#9aab9d}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.empty{padding:28px 10px;text-align:center;color:var(--muted);font-size:13px}.hidden{display:none!important}.login{max-width:410px;margin:9vh auto;padding:26px}.login h1{font-size:27px;letter-spacing:-1px}.notice{font-size:11px;color:var(--muted);margin-top:12px}.barlist{display:grid;gap:13px}.barrow{display:grid;grid-template-columns:90px 1fr 35px;align-items:center;gap:10px;font-size:12px}.barrow .progress{height:10px}.danger{color:#a54b4b;background:#f8e9e9}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:25px}
+@media(max-width:760px){.wrap{padding:18px 13px 45px}.grid{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}.card,.panel{padding:15px}.top{align-items:flex-start}.topright{gap:6px}.topright button{padding:8px 10px}.ringbox{justify-content:flex-start}.calday{min-height:48px;padding:5px}.brand{font-size:20px}}
+
+/* TRUE DARK THEME */
+:root{color-scheme:dark;--bg:#08090b;--card:#121518;--ink:#f3f5f6;--muted:#9ba2a9;--line:#292f35;--pink:#563541;--blue:#2d4359;--yellow:#594a28;--green:#294b35;--lav:#403452;--accent:#70d394;--shadow:0 10px 30px #0008}
+body{background:#08090b!important;color:#f3f5f6!important}
+.panel,.card{background:#121518!important;border-color:#292f35!important;color:#f3f5f6}
+button{background:#70d394!important;color:#07110a!important}
+button.secondary,.tab{background:#20252a!important;color:#e9edf0!important;border-color:#343b42!important}
+.tab.active{background:#70d394!important;color:#07110a!important}
+.check{background:#292f35!important;color:#c5cbd0!important}.check.done{background:#70d394!important;color:#07110a!important}
+.progress,.bubble,.calday .mini{background:#292f35!important}
+.bubble.good{background:#294b35!important;color:#a9efbc!important}
+.calday{background:#171b1f!important;color:#f3f5f6;border-color:#30363d}
+.ring:before{background:#121518!important}
+input,select{background:#1b2025!important;color:#f3f5f6!important;border-color:#343b42!important}
+input::placeholder{color:#858d95}
+.danger{background:#48282c!important;color:#ffc4c9!important}
+.daypick{background:#20252a!important;color:#e9edf0!important}
+hr{border-color:#292f35!important}
+</style>
+
+<style>
+:root{color-scheme:dark;--bg:#08090b;--card:#121519;--ink:#f1f3f4;--muted:#9299a1;--line:#292e34;--pink:#65404d;--blue:#344b62;--yellow:#66552e;--green:#31543d;--lav:#4b3c61;--accent:#75d69a;--shadow:0 12px 35px #0008}
+body{background:#08090b!important;color:#f1f3f4!important}
+.card,.panel,.calday{background:#121519!important;border-color:#292e34!important;color:#f1f3f4}
+button{background:#75d69a!important;color:#07110a!important}
+button.secondary,.tab{background:#22272d!important;color:#e9ecef!important;border-color:#343a42!important}
+.tab.active{background:#75d69a!important;color:#07110a!important}
+input,select{background:#1b2026!important;color:#f1f3f4!important;border-color:#343a42!important}
+.check{background:#272d34!important;color:#e7eaed!important}.check.done{background:#75d69a!important;color:#07110a!important}
+.progress,.bubble,.calday .mini{background:#292f36!important}
+.ring:before{background:#121519!important}
+.bubble.good{background:#244a32!important;color:#b8f2c9!important}
+.danger{background:#49282d!important;color:#ffc8ce!important}
+.daypick{display:flex;align-items:center;gap:5px;background:#20262c;border:1px solid #343a42;padding:7px 9px;border-radius:9px;font-size:12px;color:#f1f3f4}
+.daypick input{width:auto!important;accent-color:#75d69a}
+</style>
+</head>
+<body>
+<section id="auth" class="panel login">
+  <div class="brand">progress<span>.</span></div>
+  <p class="sub">Your private space to build consistency.</p>
+  <h1 id="authTitle">Create your account</h1>
+  <form id="authForm">
+    <div class="field"><label>Username</label><input id="username" autocomplete="username" required minlength="2" maxlength="24" placeholder="Your username"></div>
+    <div class="field"><label>Password</label><input id="password" type="password" autocomplete="new-password" required minlength="4" placeholder="At least 4 characters"></div>
+    <button id="authBtn" type="submit" style="width:100%">Create local account</button>
+  </form>
+  <p class="notice">This account is stored only in this browser on this device. It does not sync or provide strong encryption. Keep your device locked and export backups regularly.</p>
+  <p id="authError" class="notice"></p>
+</section>
+<div id="app" class="hidden">
+<div class="wrap">
+  <header class="top"><div><div class="brand">progress<span>.</span></div><div class="sub" id="greeting">Your progress, one day at a time.</div></div><div class="topright"><div class="avatar" id="avatar">P</div><button class="secondary small" id="logout">Lock</button></div></header>
+  <nav class="tabs">
+    <button class="tab active" data-view="today">Today</button><button class="tab" data-view="calendar">Calendar</button><button class="tab" data-view="stats">Statistics</button><button class="tab" data-view="manage">My habits</button>
+  </nav>
+  <main id="today" class="view">
+    <div class="panelhead"><div><h2 id="todayTitle">Today's overview</h2><div class="sub" id="dateText"></div></div><button id="quickAdd">+ Add habit</button></div>
+    <section class="cards">
+      <div class="card metric"><div class="label">Completed today</div><div class="num" id="mDone">0/0</div><div class="hint">habits checked off</div></div>
+      <div class="card metric"><div class="label">Daily progress</div><div class="num" id="mPercent">0%</div><div class="hint">completion rate</div></div>
+      <div class="card metric"><div class="label">Best streak</div><div class="num" id="mStreak">0</div><div class="hint">days in a row</div></div>
+      <div class="card metric"><div class="label">Total check-ins</div><div class="num" id="mTotal">0</div><div class="hint">all-time completions</div></div>
+    </section>
+    <div class="grid">
+      <section class="panel"><div class="panelhead"><div><h2>Today's habits</h2><div class="sub">Small actions add up.</div></div><span class="sub" id="habitCount"></span></div><div id="habitList"></div></section>
+      <section class="panel"><h2>Daily progress</h2><div class="sub" style="margin-bottom:18px">Your completion for today</div><div class="ringbox"><div class="ring" id="todayRing"><strong id="ringText">0%</strong></div><div><b id="ringDone">0 of 0 done</b><p>Keep showing up.</p></div></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><h3>This week</h3><div class="week" id="week"></div></section>
+    </div>
+  </main>
+  <main id="calendar" class="view hidden">
+    <div class="panel"><div class="panelhead"><div><h2>Habit calendar</h2><div class="sub">Your daily completion history.</div></div><div class="row" style="flex:0 0 auto"><button class="secondary small" id="prevMonth">‹</button><b id="monthLabel"></b><button class="secondary small" id="nextMonth">›</button></div></div><div class="calendar" id="calendarGrid"></div><div class="notice">The bar indicates the share of your active habits completed that day.</div></div>
+  </main>
+  <main id="stats" class="view hidden">
+    <div class="cards">
+      <div class="card metric"><div class="label">This week</div><div class="num" id="sWeek">0%</div><div class="hint">completion rate</div></div>
+      <div class="card metric"><div class="label">This month</div><div class="num" id="sMonth">0%</div><div class="hint">completion rate</div></div>
+      <div class="card metric"><div class="label">All time</div><div class="num" id="sAll">0%</div><div class="hint">completion rate</div></div>
+      <div class="card metric"><div class="label">Check-ins</div><div class="num" id="sChecks">0</div><div class="hint">completed habits</div></div>
+    </div>
+    <div class="grid"><section class="panel"><h2>Last 7 days</h2><div class="sub" style="margin-bottom:17px">Daily completion rate</div><div id="weekBars" class="barlist"></div></section><section class="panel"><h2>Habit consistency</h2><div class="sub" style="margin-bottom:17px">Completion rate this month</div><div id="habitStats" class="barlist"></div></section></div>
+  </main>
+  <main id="manage" class="view hidden">
+    <div class="grid"><section class="panel"><div class="panelhead"><div><h2>Your habits</h2><div class="sub">Add, edit or remove habits.</div></div><button id="addHabit">+ New habit</button></div><div id="manageList"></div></section><section class="panel"><h2 id="formTitle">Create a habit</h2><form id="habitForm"><input type="hidden" id="editId"><div class="field"><label>Habit name</label><input id="habitName" maxlength="45" required placeholder="e.g. Read for 20 minutes"></div><div class="field"><label>Category</label><select id="habitCategory"><option>Health</option><option>Study</option><option>Fitness</option><option>Personal</option><option>Other</option></select></div><div class="field"><label>Colour</label><select id="habitColor"><option value="green">Sage green</option><option value="pink">Soft pink</option><option value="blue">Sky blue</option><option value="yellow">Butter yellow</option><option value="lav">Lavender</option></select></div><div class="field"><label>Repeat on</label><div class="days" id="weekdayPicks"><label class="daypick"><input type="checkbox" value="0" checked> Sun</label><label class="daypick"><input type="checkbox" value="1" checked> Mon</label><label class="daypick"><input type="checkbox" value="2" checked> Tue</label><label class="daypick"><input type="checkbox" value="3" checked> Wed</label><label class="daypick"><input type="checkbox" value="4" checked> Thu</label><label class="daypick"><input type="checkbox" value="5" checked> Fri</label><label class="daypick"><input type="checkbox" value="6" checked> Sat</label></div><div class="notice">This habit appears only on the days you select.</div></div><div class="row"><button type="submit">Save habit</button><button type="button" class="secondary" id="cancelEdit">Clear</button></div></form></section></div>
+    <section class="panel" style="margin-top:16px"><h2>Backup & data</h2><p class="sub">Export a copy of your habits and check-ins, or restore a previous backup.</p><div class="row" style="max-width:440px"><button id="exportBtn">Export backup</button><label class="secondary" style="display:block;text-align:center;padding:11px;border-radius:12px;cursor:pointer;font-weight:600">Import backup<input id="importFile" type="file" accept="application/json" hidden></label></div><p class="notice">Your data is stored in this browser. Clearing browser data or uninstalling the browser may erase it. Back up regularly.</p><button class="danger small" id="resetBtn">Delete all local data</button></section>
+  </main>
+  <div class="footer">Made for your own progress · Stored locally on this device</div>
+</div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const key='progress_personal_v1';
+let data=null,view='today',monthCursor=new Date(); monthCursor.setDate(1);
+const todayKey= d=>{let x=new Date(d);return `${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}-${String(x.getDate()).padStart(2,'0')}`};
+const parseDate=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const colorMap={green:'#dcecdf',pink:'#f5dce4',blue:'#dce9f5',yellow:'#f7edc9',lav:'#e8e1f4'};
+function save(){localStorage.setItem(key,JSON.stringify(data))}
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return (h>>>0).toString(16)}
+function showAuth(){localStorage.setItem('progress_unlocked','0');$('auth').classList.remove('hidden');$('app').classList.add('hidden');$('authTitle').textContent=localStorage.getItem(key)?'Welcome back':'Create your account';$('authBtn').textContent=localStorage.getItem(key)?'Unlock my tracker':'Create local account';}
+$('authForm').addEventListener('submit',e=>{e.preventDefault();let u=$('username').value.trim(),p=$('password').value;if(u.length<2||p.length<4)return;let raw=localStorage.getItem(key);if(raw){let saved=JSON.parse(raw);if(saved.user!==u||saved.pass!==hash(p)){$('authError').textContent='Username or password is incorrect.';return}data=saved}else{data={user:u,pass:hash(p),habits:[],logs:{},created:new Date().toISOString()};save()}$('password').value='';$('authError').textContent='';localStorage.setItem('progress_unlocked','1');enter()});
+function enter(){localStorage.setItem('progress_unlocked','1');$('auth').classList.add('hidden');$('app').classList.remove('hidden');$('avatar').textContent=data.user[0].toUpperCase();$('greeting').textContent=`Welcome back, ${data.user}. Keep building consistency.`;render()}
+$('logout').onclick=()=>{localStorage.removeItem('progress_unlocked');showAuth()};
+function active(){return data.habits.filter(h=>!h.archived)}
+function scheduled(h,date){return !Array.isArray(h.days)||h.days.includes(parseDate(date).getDay())}
+function due(date){return active().filter(h=>scheduled(h,date))}
+function done(date,id){return !!(data.logs[date]&&data.logs[date][id])}
+function toggle(id){let k=todayKey(new Date());data.logs[k]??={};data.logs[k][id]=!data.logs[k][id];save();render()}
+function rate(date,habits=due(date)){return habits.length?habits.filter(h=>done(date,h.id)).length/habits.length:0}
+function countDone(date,habits=due(date)){return habits.filter(h=>done(date,h.id)).length}
+function streak(){let hs=active();if(!hs.length)return 0;let d=new Date(),n=0;while(n<366){let k=todayKey(d),dh=due(k);if(dh.length){if(rate(k,dh)<1)break;n++}d.setDate(d.getDate()-1)}return n}
+function totalChecks(){return Object.values(data.logs).reduce((a,day)=>a+Object.values(day).filter(Boolean).length,0)}
+function pct(n){return Math.round(n*100)}
+function render(){if(!data)return;let hs=due(todayKey(new Date())),k=todayKey(new Date()),n=countDone(k,hs),r=rate(k,hs);$('dateText').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('mDone').textContent=`${n}/${hs.length}`;$('mPercent').textContent=pct(r)+'%';$('mStreak').textContent=streak();$('mTotal').textContent=totalChecks();$('habitCount').textContent=hs.length+' habits';$('ringText').textContent=pct(r)+'%';$('ringDone').textContent=`${n} of ${hs.length} done`;$('todayRing').style.setProperty('--pct',pct(r)+'%');$('habitList').innerHTML=hs.length?hs.map(h=>`<div class="habit"><span class="dot" style="background:${colorMap[h.color]}"></span><div><div class="hname">${esc(h.name)}</div><div class="hmeta">${esc(h.category)}</div></div><span class="spacer"></span><button class="check ${done(k,h.id)?'done':''}" aria-label="Toggle ${esc(h.name)}" onclick="toggle('${h.id}')">${done(k,h.id)?'✓':''}</button></div>`).join(''):'<div class="empty">No habits yet. Add your first habit to get started.</div>';
+let w='';for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let dk=todayKey(d),rr=rate(dk);w+=`<div class="day"><b>${d.toLocaleDateString(undefined,{weekday:'short'})}</b><div class="bubble ${rr===1&&hs.length?'good':''} ${i===0?'today':''}">${due(dk).length?pct(rr)+'%':'—'}</div></div>`}$('week').innerHTML=w;
+renderCalendar();renderStats();renderManage()}
+function renderCalendar(){let y=monthCursor.getFullYear(),m=monthCursor.getMonth(),first=new Date(y,m,1),start=first.getDay(),days=new Date(y,m+1,0).getDate(),hs=active();$('monthLabel').textContent=first.toLocaleDateString(undefined,{month:'long',year:'numeric'});let s=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="sub" style="text-align:center;padding:5px">${x}</div>`).join('');for(let i=0;i<start;i++)s+='<div></div>';for(let d=1;d<=days;d++){let dt=todayKey(new Date(y,m,d)),rr=rate(dt),future=dt>todayKey(new Date());s+=`<div class="calday ${future?'muted':''}"><b>${d}</b><div class="mini"><i style="width:${pct(rr)}%"></i></div><span class="sub">${due(dt).length?pct(rr)+'%':'—'}</span></div>`}$('calendarGrid').innerHTML=s}
+function renderStats(){let hs=active(),now=new Date(),today=todayKey(now),weekDates=[],monthDates=[];for(let i=0;i<7;i++){let d=new Date();d.setDate(d.getDate()-i);weekDates.push(todayKey(d))}for(let d=1;d<=now.getDate();d++)monthDates.push(todayKey(new Date(now.getFullYear(),now.getMonth(),d)));function aggregate(ds){let total=ds.reduce((a,k)=>a+due(k).length,0),doneN=ds.reduce((a,k)=>a+countDone(k),0);return total?doneN/total:0}let allDates=Object.keys(data.logs),allTotal=allDates.reduce((a,k)=>a+due(k).length,0),allDone=allDates.reduce((a,k)=>a+countDone(k),0);$('sWeek').textContent=pct(aggregate(weekDates))+'%';$('sMonth').textContent=pct(aggregate(monthDates))+'%';$('sAll').textContent=pct(allTotal?allDone/allTotal:0)+'%';$('sChecks').textContent=totalChecks();$('weekBars').innerHTML=weekDates.reverse().map(k=>{let rr=rate(k,hs);return `<div class="barrow"><span>${parseDate(k).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'})}</span><div class="progress"><i style="width:${pct(rr)}%"></i></div><b>${pct(rr)}%</b></div>`}).join('');$('habitStats').innerHTML=hs.length?hs.map(h=>{let ds=monthDates.filter(k=>scheduled(h,k)),total=ds.length,doneN=ds.filter(k=>done(k,h.id)).length,rr=total?doneN/total:0;return `<div class="barrow"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(h.name)}</span><div class="progress"><i style="width:${pct(rr)}%;background:${colorMap[h.color]}"></i></div><b>${pct(rr)}%</b></div>`}).join(''):'<div class="empty">Add habits to see consistency.</div>'}
+function renderManage(){$('manageList').innerHTML=active().length?active().map(h=>`<div class="habit"><span class="dot" style="background:${colorMap[h.color]}"></span><div><div class="hname">${esc(h.name)}</div><div class="hmeta">${esc(h.category)}</div></div><span class="spacer"></span><button class="secondary small" onclick="editHabit('${h.id}')">Edit</button><button class="danger small" onclick="archiveHabit('${h.id}')">Remove</button></div>`).join(''):'<div class="empty">Your habit list is empty.</div>'}
+function resetForm(){$('habitForm').reset();document.querySelectorAll('#weekdayPicks input').forEach(x=>x.checked=true);$('editId').value='';$('formTitle').textContent='Create a habit'}
+$('habitForm').onsubmit=e=>{e.preventDefault();let days=[...document.querySelectorAll('#weekdayPicks input:checked')].map(x=>Number(x.value));if(!days.length){alert('Choose at least one day.');return}let id=$('editId').value,h=data.habits.find(x=>x.id===id);if(h){h.name=$('habitName').value.trim();h.category=$('habitCategory').value;h.color=$('habitColor').value;h.days=days}else data.habits.push({id:crypto.randomUUID?crypto.randomUUID():String(Date.now()),name:$('habitName').value.trim(),category:$('habitCategory').value,color:$('habitColor').value,days});save();resetForm();render()};
+window.editHabit=id=>{let h=data.habits.find(x=>x.id===id);if(!h)return;$('editId').value=id;$('habitName').value=h.name;$('habitCategory').value=h.category;$('habitColor').value=h.color;document.querySelectorAll('#weekdayPicks input').forEach(x=>x.checked=!Array.isArray(h.days)||h.days.includes(Number(x.value)));$('formTitle').textContent='Edit habit';$('habitName').focus()};
+window.archiveHabit=id=>{if(confirm('Remove this habit? Its past check-ins will remain in your backup but it will no longer appear in tracking.')){let h=data.habits.find(x=>x.id===id);h.archived=true;save();render()}};
+$('addHabit').onclick=()=>{resetForm();$('habitName').focus()};$('cancelEdit').onclick=resetForm;$('quickAdd').onclick=()=>switchView('manage');
+function switchView(v){view=v;document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==v));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===v));if(v==='calendar')renderCalendar();if(v==='stats')renderStats()}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+$('prevMonth').onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()-1);renderCalendar()};$('nextMonth').onclick=()=>{monthCursor.setMonth(monthCursor.getMonth()+1);renderCalendar()};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='progress-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x.user||!Array.isArray(x.habits)||!x.logs)throw Error();if(confirm('Replace current data with this backup?')){data=x;save();enter()}}catch(err){alert('That backup file is not valid.')}e.target.value=''};
+$('resetBtn').onclick=()=>{if(confirm('Permanently delete your local account and all its data from this browser? Export a backup first if needed.')){localStorage.removeItem(key);localStorage.removeItem('progress_unlocked');data=null;showAuth()}};
+if(localStorage.getItem('progress_unlocked')==='1' && localStorage.getItem(key)){try{data=JSON.parse(localStorage.getItem(key));enter()}catch(e){localStorage.removeItem('progress_unlocked');showAuth()}}else{showAuth()}
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => {
+      console.warn('Offline support could not be enabled:', err);
+    });
+  });
+}
+</script>
+
+</body>
+</html>
